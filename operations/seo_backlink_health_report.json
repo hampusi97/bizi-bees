@@ -1,6 +1,6 @@
 {
-  "timestamp": "2026-11-11T11:34:12-07:00",
-  "total_urls": 592,
+  "timestamp": "2026-11-17T13:34:19-07:00",
+  "total_urls": 49324,
   "curated_winners_active": 14,
   "pruned_items_archived": 4,
   "checks": {
@@ -62,14 +62,14 @@
     },
     "google_shopping_feed": {
       "ok": true,
-      "items": 220
+      "items": 180
     },
     "robots_txt": {
       "ok": true
     }
   },
   "indexing": {
-    "indexnow_pushed": 592,
+    "indexnow_pushed": 49324,
     "websub_accepted": 9,
     "xml_rpc_broadcast": 3
   }

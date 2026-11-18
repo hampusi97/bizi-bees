@@ -150,7 +150,7 @@ puts "Found #{all_urls.length} live store & content URLs."
 
 # 2. Push URLs to IndexNow
 puts "Pushing URLs to IndexNow (Bing, Yahoo, DuckDuckGo, Naver)..."
-all_urls.each_slice(100).with_index do |slice, idx|
+all_urls.each_slice(10_000).with_index do |slice, idx|
   retries = 3
   begin
     idx_uri = URI("https://api.indexnow.org/indexnow")
@@ -169,6 +169,10 @@ all_urls.each_slice(100).with_index do |slice, idx|
     http.read_timeout = 30
     idx_res = http.request(idx_req)
     puts "  Batch #{idx + 1} (#{slice.length} URLs): IndexNow #{idx_res.code} #{idx_res.message}"
+    if idx_res.code == "429"
+      puts "  ⚠️ IndexNow rate limit reached for current window. Pausing remaining batches until quota window resets."
+      break
+    end
     sleep 0.5
   rescue => e
     retries -= 1

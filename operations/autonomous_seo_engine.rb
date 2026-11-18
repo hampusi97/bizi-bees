@@ -505,7 +505,7 @@ puts "\n[5/6] ⚡ Broadcasting to Search Engines (IndexNow + Google WebSub)..."
 # 5a. IndexNow (Bing, Yahoo, DuckDuckGo, Naver)
 indexnow_success = 0
 store_urls = all_urls.select { |u| u.start_with?(BASE_URL) }
-store_urls.each_slice(100).with_index do |slice, idx|
+store_urls.each_slice(10_000).with_index do |slice, idx|
   begin
     idx_uri = URI("https://api.indexnow.org/indexnow")
     req = Net::HTTP::Post.new(idx_uri)
@@ -524,7 +524,11 @@ store_urls.each_slice(100).with_index do |slice, idx|
     res = http.request(req)
     if res.code == "200" || res.code == "202"
       indexnow_success += slice.length
+    elsif res.code == "429"
+      puts "  ⚠️ IndexNow rate-limited (429). Remaining batches paused to avoid quota degradation."
+      break
     end
+    sleep 0.5
   rescue => e
     # Non-fatal retry handled by scheduler
   end
